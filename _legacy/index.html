@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P. Lalith Srinivas — Gen AI Engineer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=Permanent+Marker&family=Caveat:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body>
+  <!-- =====================================================
+     PRELOADER
+===================================================== -->
+<div id="preloader" class="preloader">
+  <div class="preloader-inner">
+    <div class="pre-speed-lines" id="preSpeedLines"></div>
+    <div class="pre-halftone"></div>
+
+    <!-- Sasuke Preloader Character -->
+    <div class="pre-character">
+      <svg viewBox="0 0 220 380" xmlns="http://www.w3.org/2000/svg" class="pre-sasuke-svg">
+        <!-- LEGS -->
+        <rect x="82" y="288" width="24" height="68" rx="4" fill="white" stroke="black" stroke-width="3"/>
+        <rect x="114" y="288" width="24" height="68" rx="4" fill="white" stroke="black" stroke-width="3"/>
+        <line x1="82" y1="302" x2="106" y2="302" stroke="black" stroke-width="2"/>
+        <line x1="114" y1="302" x2="138" y2="302" stroke="black" stroke-width="2"/>
+        <line x1="82" y1="316" x2="106" y2="316" stroke="black" stroke-width="2"/>
+        <line x1="114" y1="316" x2="138" y2="316" stroke="black" stroke-width="2"/>
+        <rect x="76" y="348" width="36" height="14" rx="5" fill="black"/>
+        <rect x="108" y="348" width="36" height="14" rx="5" fill="black"/>
+        <!-- BODY dark shirt -->
+        <rect x="70" y="188" width="80" height="105" rx="5" fill="black" stroke="black" stroke-width="2.5"/>
+        <!-- belt -->
+        <rect x="70" y="260" width="80" height="14" rx="2" fill="white" stroke="black" stroke-width="2"/>
+        <rect x="74" y="262" width="20" height="10" rx="2" fill="black" stroke="white" stroke-width="1"/>
+        <rect x="126" y="262" width="20" height="10" rx="2" fill="black" stroke="white" stroke-width="1"/>
+        <!-- HIGH COLLAR -->
+        <path d="M78,188 L78,168 Q110,158 142,168 L142,188 Z" fill="black" stroke="black" stroke-width="2"/>
+        <path d="M94,188 L110,176 L126,188" fill="white" stroke="black" stroke-width="1.5"/>
+        <!-- CLOAK EDGES -->
+        <path d="M70,194 Q48,228 44,288 L82,288 L82,276 Q76,252 78,224 Z" fill="black" stroke="black" stroke-width="1.5" opacity="0.85"/>
+        <path d="M150,194 Q172,228 176,288 L138,288 L138,276 Q144,252 142,224 Z" fill="black" stroke="black" stroke-width="1.5" opacity="0.85"/>
+        <!-- LEFT ARM — sword raised -->
+        <rect x="38" y="195" width="30" height="15" rx="7" fill="black" stroke="black" stroke-width="2"/>
+        <rect x="14" y="170" width="28" height="14" rx="7" fill="black" stroke="black" stroke-width="2" transform="rotate(-28,28,177)"/>
+        <ellipse cx="12" cy="158" rx="13" ry="11" fill="black" stroke="black" stroke-width="2"/>
+        <line x1="5" y1="152" x2="5" y2="164" stroke="black" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="10" y1="149" x2="10" y2="162" stroke="black" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="15" y1="148" x2="15" y2="161" stroke="black" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="20" y1="150" x2="20" y2="162" stroke="black" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- SWORD Kusanagi -->
+        <path d="M8,148 L5,42 L9,42 L12,148 Z" fill="white" stroke="black" stroke-width="2.5"/>
+        <!-- sword glints -->
+        <path d="M7,128 L2,118 L8,114 L3,104" fill="none" stroke="black" stroke-width="2" stroke-linecap="round"/>
+        <path d="M7,95  L2,85  L8,81  L3,71"  fill="none" stroke="black" stroke-width="2" stroke-linecap="round"/>
+        <path d="M7,62  L2,52  L8,48"          fill="none" stroke="black" stroke-width="2" stroke-linecap="round"/>
+        <rect x="0" y="148" width="28" height="9" rx="3" fill="black" stroke="black" stroke-width="2"/>
+        <rect x="4" y="157" width="12" height="26" rx="3" fill="white" stroke="black" stroke-width="2"/>
+        <line x1="4" y1="163" x2="16" y2="163" stroke="black" stroke-width="1.5"/>
+        <line x1="4" y1="169" x2="16" y2="169" stroke="black" stroke-width="1.5"/>
+        <line x1="4" y1="175" x2="16" y2="175" stroke="black" stroke-width="1.5"/>
+        <!-- RIGHT ARM — Chidori -->
+        <rect x="152" y="195" width="30" height="15" rx="7" fill="black" stroke="black" stroke-width="2"/>
+        <rect x="174" y="188" width="30" height="14" rx="7" fill="black" stroke="black" stroke-width="2" transform="rotate(18,189,195)"/>
+        <ellipse cx="200" cy="208" rx="15" ry="15" fill="white" stroke="black" stroke-width="2.5"/>
+        <!-- Lightning sparks Chidori -->
+        <path d="M200,192 L194,183 L202,186 L198,177" fill="none" stroke="black" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M213,201 L222,196 L216,204 L225,202" fill="none" stroke="black" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M202,222 L207,232 L200,226 L203,236" fill="none" stroke="black" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M184,207 L175,203 L181,210 L172,208" fill="none" stroke="black" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="200" cy="208" rx="8" ry="8" fill="black" opacity="0.85"/>
+        <ellipse cx="200" cy="208" rx="3" ry="3" fill="white"/>
+        <!-- NECK -->
+        <rect x="94" y="160" width="32" height="30" rx="5" fill="white" stroke="black" stroke-width="2.5"/>
+        <!-- HEAD angular Sasuke face -->
+        <path d="M62,108 Q65,58 110,52 Q155,58 158,108 Q155,150 110,160 Q65,150 62,108 Z" fill="white" stroke="black" stroke-width="3.5"/>
+        <!-- HAIR — Sasuke iconic -->
+        <path d="M65,102 Q60,68 74,50 Q82,36 90,32 Q82,52 84,76 Z" fill="black"/>
+        <path d="M155,102 Q160,68 146,50 Q138,36 130,32 Q138,52 136,76 Z" fill="black"/>
+        <path d="M65,100 Q62,66 78,50 Q90,38 110,34 Q130,38 142,50 Q158,66 155,100" fill="black" stroke="black" stroke-width="2"/>
+        <path d="M80,58 Q76,38 88,30 Q83,46 86,60 Z" fill="black"/>
+        <path d="M96,50 Q93,30 110,24 Q106,40 108,54 Z" fill="black"/>
+        <path d="M120,53 Q125,34 136,38 Q128,52 124,64 Z" fill="black"/>
+        <!-- Iconic back duck-butt spike -->
+        <path d="M86,52 Q83,22 110,14 Q137,22 134,52" fill="black" stroke="black" stroke-width="1.5"/>
+        <path d="M94,48 Q92,18 110,10 Q128,18 126,48" fill="black"/>
+        <path d="M102,44 Q101,16 110,8 Q119,16 118,44" fill="black"/>
+        <path d="M108,10 Q110,2 112,10 Q110,6 108,10 Z" fill="black"/>
+        <!-- side hair -->
+        <path d="M65,100 Q56,114 58,132 Q63,148 70,154 Q62,138 65,120 Z" fill="black"/>
+        <path d="M155,100 Q164,114 162,132 Q157,148 150,154 Q158,138 155,120 Z" fill="black"/>
+        <!-- Forehead fringe strands -->
+        <path d="M80,74 Q76,62 82,66 Q80,72 78,76 Z" fill="black"/>
+        <path d="M136,74 Q140,62 134,66 Q136,72 138,76 Z" fill="black"/>
+        <!-- HEADBAND -->
+        <rect x="60" y="84" width="100" height="16" rx="3" fill="black" stroke="black" stroke-width="2"/>
+        <rect x="70" y="85" width="80" height="14" rx="2" fill="white" stroke="black" stroke-width="1.5"/>
+        <!-- Leaf symbol -->
+        <circle cx="110" cy="92" r="5" fill="none" stroke="black" stroke-width="1.8"/>
+        <line x1="110" y1="87" x2="110" y2="97" stroke="black" stroke-width="1.8"/>
+        <line x1="110" y1="88" x2="114" y2="93" stroke="black" stroke-width="1.2"/>
+        <line x1="110" y1="88" x2="106" y2="93" stroke="black" stroke-width="1.2"/>
+        <!-- headband ties -->
+        <path d="M60,86 Q50,84 46,93 Q50,100 60,98" fill="black"/>
+        <path d="M160,86 Q170,84 174,93 Q170,100 160,98" fill="black"/>
+        <!-- SHARINGAN EYES — detailed -->
+        <ellipse cx="90" cy="112" rx="13" ry="14" fill="white" stroke="black" stroke-width="2.5"/>
+        <circle cx="90" cy="112" r="9" fill="black"/>
+        <circle cx="90" cy="103" r="3.2" fill="white"/>
+        <circle cx="98" cy="118" r="3.2" fill="white"/>
+        <circle cx="82" cy="118" r="3.2" fill="white"/>
+        <circle cx="90" cy="112" r="5.5" fill="none" stroke="white" stroke-width="1.4"/>
+        <circle cx="91" cy="111" r="2.2" fill="white"/>
+        <ellipse cx="130" cy="112" rx="13" ry="14" fill="white" stroke="black" stroke-width="2.5"/>
+        <circle cx="130" cy="112" r="9" fill="black"/>
+        <circle cx="130" cy="103" r="3.2" fill="white"/>
+        <circle cx="138" cy="118" r="3.2" fill="white"/>
+        <circle cx="122" cy="118" r="3.2" fill="white"/>
+        <circle cx="130" cy="112" r="5.5" fill="none" stroke="white" stroke-width="1.4"/>
+        <circle cx="131" cy="111" r="2.2" fill="white"/>
+        <!-- ANGULAR BROWS -->
+        <path d="M78,96 L98,100" stroke="black" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M122,100 L142,96" stroke="black" stroke-width="4.5" stroke-linecap="round"/>
+        <!-- Nose -->
+        <path d="M107,126 L104,136 L110,138 L116,136 L113,126" fill="none" stroke="black" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Scowl mouth -->
+        <path d="M94,148 Q110,143 126,148" fill="none" stroke="black" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Under-eye marks (Sasuke) -->
+        <path d="M80,122 Q84,127 82,133" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M138,122 Q134,127 136,133" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Uchiha fan crest -->
+        <path d="M103,230 Q110,218 117,230 Q113,240 110,241 Q107,240 103,230 Z" fill="white" opacity="0.18"/>
+        <!-- action lines -->
+        <line x1="4"   y1="108" x2="54"  y2="108" stroke="black" stroke-width="2"   opacity="0.28"/>
+        <line x1="4"   y1="94"  x2="54"  y2="100" stroke="black" stroke-width="1.2" opacity="0.18"/>
+        <line x1="4"   y1="122" x2="54"  y2="116" stroke="black" stroke-width="1.2" opacity="0.18"/>
+        <line x1="216" y1="108" x2="166" y2="108" stroke="black" stroke-width="2"   opacity="0.28"/>
+        <line x1="216" y1="94"  x2="166" y2="100" stroke="black" stroke-width="1.2" opacity="0.18"/>
+        <line x1="216" y1="122" x2="166" y2="116" stroke="black" stroke-width="1.2" opacity="0.18"/>
+      </svg>
+    </div>
+
+    <!-- Preloader UI -->
+    <div class="pre-ui">
+      <div class="pre-chapter-tag">INITIALIZING...</div>
+      <div class="pre-name">P. LALITH SRINIVAS</div>
+      <div class="pre-role">Gen AI Engineer</div>
+      <div class="pre-dialogue" id="preDialogue">
+        <div class="pre-dialogue-line active">"Every dataset holds a hidden power..."</div>
+        <div class="pre-dialogue-line">"Awakening the Gen AI Engineer within!"</div>
+        <div class="pre-dialogue-line">"Indulge in data. Unleash intelligence."</div>
+      </div>
+      <div class="pre-bar-wrap">
+        <div class="pre-bar-fill" id="preBar"></div>
+      </div>
+      <div class="pre-pct" id="prePct">0%</div>
+    </div>
+
+    <div class="pre-sfx pre-sfx-1">CHIDORI!</div>
+    <div class="pre-sfx pre-sfx-2">GEN AI POWER!</div>
+    <div class="pre-sfx pre-sfx-3">SHARINGAN!</div>
+  </div>
+</div>
+<!-- /PRELOADER -->
+
+  <!-- Custom Cursor -->
+  <div class="cursor-brush" id="cursor"></div>
+  <div class="cursor-brush-trail" id="cursor-trail"></div>
+
+  <!-- Floating manga particles -->
+  <div class="manga-particles" id="mangaParticles"></div>
+
+  <!-- ===== CHAPTER 1: HERO PANEL ===== -->
+  <section class="hero-section manga-chapter" id="hero">
+    <div class="speed-lines" id="speedLines"></div>
+    <div class="halftone-bg"></div>
+
+    <div class="hero-content">
+      <!-- Sound FX top -->
+      <div class="sfx sfx-top">WHOOSH!</div>
+
+      <!-- Manga Panel Frame -->
+      <div class="hero-panel manga-panel reveal-panel">
+
+        <!-- Character Avatar -->
+        <div class="character-container">
+          <div class="character-avatar">
+            <svg viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg" class="manga-char">
+              <!-- Body -->
+              <rect x="65" y="150" width="70" height="90" rx="5" fill="white" stroke="black" stroke-width="3"/>
+              <!-- Coat lines -->
+              <line x1="100" y1="155" x2="100" y2="235" stroke="black" stroke-width="2"/>
+              <line x1="75" y1="165" x2="125" y2="165" stroke="black" stroke-width="1.5"/>
+              <!-- Arms -->
+              <rect x="35" y="155" width="28" height="18" rx="8" fill="white" stroke="black" stroke-width="2.5"/>
+              <rect x="137" y="155" width="28" height="18" rx="8" fill="white" stroke="black" stroke-width="2.5"/>
+              <!-- Hands -->
+              <circle cx="30" cy="170" r="10" fill="white" stroke="black" stroke-width="2.5"/>
+              <circle cx="170" cy="170" r="10" fill="white" stroke="black" stroke-width="2.5"/>
+              <!-- Laptop in hands -->
+              <rect x="38" y="178" width="50" height="35" rx="3" fill="black"/>
+              <rect x="40" y="180" width="46" height="30" rx="2" fill="white"/>
+              <!-- Screen glow lines -->
+              <line x1="43" y1="185" x2="82" y2="185" stroke="black" stroke-width="1"/>
+              <line x1="43" y1="190" x2="75" y2="190" stroke="black" stroke-width="1"/>
+              <line x1="43" y1="195" x2="82" y2="195" stroke="black" stroke-width="1"/>
+              <line x1="43" y1="200" x2="65" y2="200" stroke="black" stroke-width="1"/>
+              <!-- Chart on screen -->
+              <polyline points="48,207 55,200 62,205 70,195 78,202" fill="none" stroke="black" stroke-width="1.5"/>
+              <!-- Legs -->
+              <rect x="72" y="238" width="22" height="38" rx="4" fill="white" stroke="black" stroke-width="2.5"/>
+              <rect x="106" y="238" width="22" height="38" rx="4" fill="white" stroke="black" stroke-width="2.5"/>
+              <!-- Shoes -->
+              <ellipse cx="83" cy="278" rx="14" ry="7" fill="black"/>
+              <ellipse cx="117" cy="278" rx="14" ry="7" fill="black"/>
+              <!-- Head -->
+              <ellipse cx="100" cy="105" rx="42" ry="48" fill="white" stroke="black" stroke-width="3"/>
+              <!-- Hair top -->
+              <path d="M60,90 Q65,55 100,52 Q135,55 140,90" fill="black" stroke="black" stroke-width="2"/>
+              <path d="M62,88 Q58,70 70,60" fill="none" stroke="black" stroke-width="2"/>
+              <path d="M138,88 Q142,70 130,60" fill="none" stroke="black" stroke-width="2"/>
+              <!-- Hair spikes -->
+              <path d="M85,53 Q83,42 90,48" fill="black"/>
+              <path d="M100,52 Q100,40 105,48" fill="black"/>
+              <path d="M115,55 Q118,43 112,50" fill="black"/>
+              <!-- Eyes -->
+              <ellipse cx="85" cy="108" rx="10" ry="12" fill="white" stroke="black" stroke-width="2.5"/>
+              <ellipse cx="115" cy="108" rx="10" ry="12" fill="white" stroke="black" stroke-width="2.5"/>
+              <circle cx="87" cy="109" r="6" fill="black"/>
+              <circle cx="117" cy="109" r="6" fill="black"/>
+              <circle cx="89" cy="107" r="2" fill="white"/>
+              <circle cx="119" cy="107" r="2" fill="white"/>
+              <!-- Eyebrows -->
+              <path d="M76,95 Q85,90 94,95" fill="none" stroke="black" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M106,95 Q115,90 124,95" fill="none" stroke="black" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Nose -->
+              <path d="M97,118 Q100,124 103,118" fill="none" stroke="black" stroke-width="2"/>
+              <!-- Mouth smile -->
+              <path d="M88,133 Q100,142 112,133" fill="none" stroke="black" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Glasses -->
+              <rect x="76" y="100" width="22" height="18" rx="4" fill="none" stroke="black" stroke-width="2"/>
+              <rect x="102" y="100" width="22" height="18" rx="4" fill="none" stroke="black" stroke-width="2"/>
+              <line x1="98" y1="109" x2="102" y2="109" stroke="black" stroke-width="2"/>
+              <!-- Collar/tie -->
+              <path d="M88,150 L100,158 L112,150" fill="none" stroke="black" stroke-width="2"/>
+              <polygon points="96,158 104,158 102,175 100,178 98,175" fill="black"/>
+              <!-- Action lines around character -->
+              <line x1="10" y1="50" x2="45" y2="80" stroke="black" stroke-width="1" opacity="0.4"/>
+              <line x1="5" y1="100" x2="50" y2="100" stroke="black" stroke-width="1" opacity="0.4"/>
+              <line x1="190" y1="50" x2="155" y2="80" stroke="black" stroke-width="1" opacity="0.4"/>
+              <line x1="195" y1="100" x2="150" y2="100" stroke="black" stroke-width="1" opacity="0.4"/>
+            </svg>
+          </div>
+          <div class="character-action-lines"></div>
+        </div>
+
+        <!-- Name and Title -->
+        <div class="hero-text">
+          <div class="manga-chapter-label">CHAPTER 1</div>
+          <h1 class="hero-name">P. Lalith<br/>Srinivas</h1>
+          <div class="hero-subtitle">Gen AI Engineer</div>
+          <div class="hero-tagline">— Decoding Complexity Into Gen AI Solutions —</div>
+        </div>
+
+        <!-- Speech Bubble -->
+        <div class="speech-bubble hero-bubble pop-in">
+          "My name is Lalith Srinivas! My power?<br/>
+          I transform raw data & neural models into<br/>
+          <strong>legendary Gen AI solutions!</strong>"
+        </div>
+
+      </div>
+
+      <!-- SFX -->
+      <div class="sfx sfx-boom">DATA POWER!</div>
+
+      <!-- Santioni-style scroll cue -->
+      <div class="manga-scroll-cue">
+        <span>SCROLL TO ADVANCE SAGA</span>
+        <div class="scroll-arrow-line"></div>
+      </div>
+
+      <!-- Start Story Button -->
+      <button class="start-story-btn" onclick="scrollToSection('about')">
+        <span>▶ Start the Story</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== CHAPTER 2: ABOUT PANEL ===== -->
+  <section class="manga-chapter about-section" id="about">
+    <div class="chapter-header reveal-panel">
+      <div class="chapter-number">CHAPTER 2</div>
+      <div class="chapter-title">THE GEN AI ENGINEER AWAKENS</div>
+    </div>
+    <div class="halftone-bg halftone-dark"></div>
+
+    <div class="about-panels">
+      <!-- Panel 1 -->
+      <div class="manga-panel about-panel-left reveal-panel">
+        <div class="panel-label">ORIGIN STORY</div>
+        <div class="about-avatar">
+          <svg viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- thinking pose - same character but different pose -->
+            <ellipse cx="80" cy="65" rx="38" ry="44" fill="white" stroke="black" stroke-width="3"/>
+            <path d="M44,52 Q48,22 80,20 Q112,22 116,52" fill="black" stroke="black" stroke-width="2"/>
+            <ellipse cx="68" cy="67" rx="9" ry="11" fill="white" stroke="black" stroke-width="2.5"/>
+            <ellipse cx="92" cy="67" rx="9" ry="11" fill="white" stroke="black" stroke-width="2.5"/>
+            <circle cx="70" cy="68" r="5" fill="black"/>
+            <circle cx="94" cy="68" r="5" fill="black"/>
+            <circle cx="71" cy="67" r="1.5" fill="white"/>
+            <circle cx="95" cy="67" r="1.5" fill="white"/>
+            <path d="M62,80 Q80,88 98,80" fill="none" stroke="black" stroke-width="2" stroke-linecap="round"/>
+            <rect x="57" y="60" width="18" height="15" rx="3" fill="none" stroke="black" stroke-width="1.8"/>
+            <rect x="85" y="60" width="18" height="15" rx="3" fill="none" stroke="black" stroke-width="1.8"/>
+            <line x1="75" y1="67" x2="85" y2="67" stroke="black" stroke-width="1.8"/>
+            <!-- Thinking hand on chin -->
+            <rect x="35" y="105" width="55" height="75" rx="4" fill="white" stroke="black" stroke-width="2.5"/>
+            <rect x="90" y="105" width="55" height="75" rx="4" fill="white" stroke="black" stroke-width="2.5"/>
+            <line x1="80" y1="108" x2="80" y2="175" stroke="black" stroke-width="2"/>
+            <!-- Right arm up thinking -->
+            <rect x="110" y="88" width="40" height="16" rx="8" fill="white" stroke="black" stroke-width="2.5" transform="rotate(-30,130,96)"/>
+            <circle cx="142" cy="78" r="9" fill="white" stroke="black" stroke-width="2.5"/>
+            <!-- Thought bubble dots -->
+            <circle cx="148" cy="55" r="3" fill="none" stroke="black" stroke-width="2"/>
+            <circle cx="152" cy="44" r="5" fill="none" stroke="black" stroke-width="2"/>
+            <circle cx="155" cy="30" r="8" fill="white" stroke="black" stroke-width="2"/>
+            <text x="148" y="34" font-size="8" fill="black" font-weight="bold">?!</text>
+            <!-- Legs -->
+            <rect x="55" y="178" width="22" height="18" rx="3" fill="white" stroke="black" stroke-width="2"/>
+            <rect x="83" y="178" width="22" height="18" rx="3" fill="white" stroke="black" stroke-width="2"/>
+            <ellipse cx="66" cy="197" rx="12" ry="6" fill="black"/>
+            <ellipse cx="94" cy="197" rx="12" ry="6" fill="black"/>
+          </svg>
+        </div>
+        <div class="sfx-small">THINKING...</div>
+      </div>
+
+      <!-- Panel 2: Speech bubble panel -->
+      <div class="manga-panel about-panel-right reveal-panel">
+        <div class="panel-label">PROFILE</div>
+        <div class="about-speech-bubble speech-bubble pop-in">
+          <p>"Some see numbers and raw noise... <strong>I see patterns and intelligent neural architectures waiting to ignite!</strong>"</p>
+        </div>
+        <div class="about-speech-bubble speech-bubble pop-in delay-1">
+          <p>"Harnessing <strong>Python, SQL, Generative AI & modern LLM frameworks</strong>, I build intelligence from the ground up!"</p>
+        </div>
+        <div class="about-speech-bubble speech-bubble pop-in delay-2">
+          <p>"My mission: <strong>empower businesses to make autonomous, smarter breakthroughs</strong> through cutting-edge AI!"</p>
+        </div>
+        <div class="sfx-small">POWER UP!</div>
+      </div>
+
+      <!-- Stats Panel -->
+      <div class="manga-panel about-stats reveal-panel">
+        <div class="panel-label">STATS</div>
+        <div class="stat-row"><span class="stat-label">Curiosity</span><div class="stat-bar"><div class="stat-fill" style="width:95%"></div></div></div>
+        <div class="stat-row"><span class="stat-label">Precision</span><div class="stat-bar"><div class="stat-fill" style="width:90%"></div></div></div>
+        <div class="stat-row"><span class="stat-label">Problem Solving</span><div class="stat-bar"><div class="stat-fill" style="width:88%"></div></div></div>
+        <div class="stat-row"><span class="stat-label">Storytelling</span><div class="stat-bar"><div class="stat-fill" style="width:85%"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHAPTER 3: SKILLS PANEL ===== -->
+  <section class="manga-chapter skills-section" id="skills">
+    <div class="chapter-header reveal-panel">
+      <div class="chapter-number">CHAPTER 3</div>
+      <div class="chapter-title">ARSENAL OF POWER</div>
+    </div>
+    <div class="sfx sfx-skills">SKILL UNLOCK!</div>
+
+    <div class="skills-grid">
+      <div class="skill-card manga-panel reveal-panel" data-skill="Python" data-power="92">
+        <div class="skill-icon">🐍</div>
+        <div class="skill-name">Python</div>
+        <div class="skill-power-meter"><div class="skill-power-fill"></div></div>
+        <div class="skill-badge">EXPERT</div>
+      </div>
+      <div class="skill-card manga-panel reveal-panel" data-skill="SQL" data-power="88">
+        <div class="skill-icon">🗃️</div>
+        <div class="skill-name">SQL</div>
+        <div class="skill-power-meter"><div class="skill-power-fill"></div></div>
+        <div class="skill-badge">ADVANCED</div>
+      </div>
+      <div class="skill-card manga-panel reveal-panel" data-skill="NumPy" data-power="85">
+        <div class="skill-icon">🔢</div>
+        <div class="skill-name">NumPy</div>
+        <div class="skill-power-meter"><div class="skill-power-fill"></div></div>
+        <div class="skill-badge">ADVANCED</div>
+      </div>
+      <div class="skill-card manga-panel reveal-panel" data-skill="Pandas" data-power="90">
+        <div class="skill-icon">🐼</div>
+        <div class="skill-name">Pandas</div>
+        <div class="skill-power-meter"><div class="skill-power-fill"></div></div>
+        <div class="skill-badge">EXPERT</div>
+      </div>
+      <div class="skill-card manga-panel reveal-panel" data-skill="Matplotlib" data-power="83">
+        <div class="skill-icon">📊</div>
+        <div class="skill-name">Matplotlib</div>
+        <div class="skill-power-meter"><div class="skill-power-fill"></div></div>
+        <div class="skill-badge">SKILLED</div>
+      </div>
+      <div class="skill-card manga-panel reveal-panel" data-skill="Excel" data-power="87">
+        <div class="skill-icon">📈</div>
+        <div class="skill-name">Excel</div>
+        <div class="skill-power-meter"><div class="skill-power-fill"></div></div>
+        <div class="skill-badge">ADVANCED</div>
+      </div>
+      <!-- <div class="skill-card manga-panel reveal-panel" data-skill="Power BI" data-power="80">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-name">Power BI</div>
+        <div class="skill-power-meter"><div class="skill-power-fill"></div></div>
+        <div class="skill-badge">SKILLED</div>
+      </div> -->
+      <div class="skill-card manga-panel reveal-panel" data-skill="Git" data-power="78">
+        <div class="skill-icon">🌿</div>
+        <div class="skill-name">Git</div>
+        <div class="skill-power-meter"><div class="skill-power-fill"></div></div>
+        <div class="skill-badge">SKILLED</div>
+      </div>
+    </div>
+
+    <!-- Sketch chart -->
+    <div class="manga-panel sketch-chart-panel reveal-panel">
+      <div class="panel-label">POWER LEVEL CHART</div>
+      <canvas id="sketchChart" width="600" height="200"></canvas>
+    </div>
+  </section>
+
+  <!-- ===== CHAPTER 4: PROJECTS PANEL ===== -->
+  <section class="manga-chapter projects-section" id="projects">
+    <div class="chapter-header reveal-panel">
+      <div class="chapter-number">CHAPTER 4</div>
+      <div class="chapter-title">LEGENDARY MISSIONS</div>
+    </div>
+    <div class="sfx sfx-impact">DATA IMPACT!</div>
+
+    <div class="projects-grid">
+      <!-- Mission 1 -->
+      <div class="project-card manga-panel reveal-panel">
+        <div class="mission-label">MISSION 01</div>
+        <div class="project-inner">
+          <div class="project-avatar">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="60" width="10" height="30" fill="black"/>
+              <rect x="28" y="45" width="10" height="45" fill="black"/>
+              <rect x="46" y="30" width="10" height="60" fill="black"/>
+              <rect x="64" y="50" width="10" height="40" fill="black"/>
+              <rect x="82" y="20" width="10" height="70" fill="black"/>
+              <polyline points="15,58 33,43 51,28 69,48 87,18" fill="none" stroke="black" stroke-width="2.5" stroke-dasharray="4,2"/>
+              <circle cx="15" cy="58" r="3" fill="white" stroke="black" stroke-width="2"/>
+              <circle cx="33" cy="43" r="3" fill="white" stroke="black" stroke-width="2"/>
+              <circle cx="51" cy="28" r="3" fill="white" stroke="black" stroke-width="2"/>
+              <circle cx="69" cy="48" r="3" fill="white" stroke="black" stroke-width="2"/>
+              <circle cx="87" cy="18" r="3" fill="white" stroke="black" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3 class="project-title">Sales Data Analysis<br/>with Python</h3>
+          <div class="speech-bubble project-bubble pop-in">
+            "Analyzed 50K+ records to reveal<br/>hidden sales trends!"
+          </div>
+          <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">Matplotlib</span>
+          </div>
+          <a href="https://github.com/Lalith-srinivas/Sales-Data-Analysis-with-Python.git" class="github-btn">
+            <span>⚡ VIEW ON GITHUB</span>
+          </a>
+        </div>
+        <div class="sfx-small">BOOM!</div>
+      </div>
+
+      <!-- Mission 2 -->
+      <div class="project-card manga-panel reveal-panel">
+        <div class="mission-label">MISSION 02</div>
+        <div class="project-inner">
+          <div class="project-avatar">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <rect x="5" y="5" width="90" height="90" rx="4" fill="none" stroke="black" stroke-width="2"/>
+              <line x1="5" y1="25" x2="95" y2="25" stroke="black" stroke-width="1.5"/>
+              <line x1="5" y1="45" x2="95" y2="45" stroke="black" stroke-width="1.5"/>
+              <line x1="5" y1="65" x2="95" y2="65" stroke="black" stroke-width="1.5"/>
+              <line x1="35" y1="5" x2="35" y2="95" stroke="black" stroke-width="1.5"/>
+              <line x1="65" y1="5" x2="65" y2="95" stroke="black" stroke-width="1.5"/>
+              <rect x="8" y="8" width="24" height="14" rx="2" fill="black"/>
+              <rect x="38" y="28" width="24" height="14" rx="2" fill="black" opacity="0.6"/>
+              <rect x="68" y="48" width="24" height="14" rx="2" fill="black" opacity="0.4"/>
+              <rect x="8" y="48" width="24" height="14" rx="2" fill="none" stroke="black" stroke-width="2"/>
+              <circle cx="20" cy="55" r="4" fill="black"/>
+              <!-- Spark -->
+              <path d="M78,10 L82,20 L72,20 Z" fill="black"/>
+            </svg>
+          </div>
+          <h3 class="project-title">Excel Business<br/>Dashboard</h3>
+          <div class="speech-bubble project-bubble pop-in">
+            "Built dynamic KPI dashboard<br/>for business intelligence!"
+          </div>
+          <div class="project-tags">
+            <span class="tag">Excel</span>
+            <span class="tag">Pivot Tables</span>
+            <span class="tag">Data Visualization</span>
+          </div>
+          <a href="https://github.com/Lalith-srinivas/Excel-Business-Sales-Dashboard.git" class="github-btn">
+            <span>⚡ VIEW ON GITHUB</span>
+          </a>
+        </div>
+        <div class="sfx-small">CRITICAL HIT!</div>
+      </div>
+
+      <!-- Mission 3 -->
+      <div class="project-card manga-panel reveal-panel">
+        <div class="mission-label">MISSION 03</div>
+        <div class="project-inner">
+          <div class="project-avatar">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="40" fill="none" stroke="black" stroke-width="2.5"/>
+              <circle cx="50" cy="30" r="12" fill="black"/>
+              <circle cx="30" cy="63" r="10" fill="white" stroke="black" stroke-width="2"/>
+              <circle cx="70" cy="63" r="10" fill="white" stroke="black" stroke-width="2"/>
+              <line x1="38" y1="40" x2="32" y2="53" stroke="black" stroke-width="2"/>
+              <line x1="62" y1="40" x2="68" y2="53" stroke="black" stroke-width="2"/>
+              <line x1="30" y1="53" x2="70" y2="53" stroke="black" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <!-- Network lines -->
+              <line x1="10" y1="50" x2="14" y2="50" stroke="black" stroke-width="1.5"/>
+              <line x1="86" y1="50" x2="90" y2="50" stroke="black" stroke-width="1.5"/>
+              <circle cx="8" cy="50" r="4" fill="white" stroke="black" stroke-width="2"/>
+              <circle cx="92" cy="50" r="4" fill="white" stroke="black" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3 class="project-title">SQL Customer<br/>Insights</h3>
+          <div class="speech-bubble project-bubble pop-in">
+            “Queried customer and order data using<br/>SQL to uncover spending patterns, top customers, and revenue trends.”
+          </div>
+          <div class="project-tags">
+            <span class="tag">SQL</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Analytics</span>
+          </div>
+          <a href="https://github.com/Lalith-srinivas/SQL-Customer-Insights.git" class="github-btn">
+            <span>⚡ VIEW ON GITHUB</span>
+          </a>
+        </div>
+        <div class="sfx-small">LEVEL UP!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHAPTER 5: CERTIFICATIONS ===== -->
+  <section class="manga-chapter certs-section" id="certifications">
+    <div class="chapter-header reveal-panel">
+      <div class="chapter-number">CHAPTER 5</div>
+      <div class="chapter-title">ACHIEVEMENTS UNLOCKED</div>
+    </div>
+    <div class="sfx sfx-cert">★ ACHIEVEMENT!</div>
+
+    <div class="certs-grid">
+      <div class="cert-card manga-panel reveal-panel">
+        <div class="cert-badge">🏆</div>
+        <div class="cert-star-burst"></div>
+        <h3 class="cert-title">Data Analysis<br/>Virtual Experience</h3>
+        <div class="cert-issuer">— Deloitte —</div>
+        <div class="cert-ribbon"><a href="Data Analytics Deloitte.pdf">CERTIFIED</a></div>
+      </div>
+      <div class="cert-card manga-panel reveal-panel">
+        <div class="cert-badge">🎖️</div>
+        <div class="cert-star-burst"></div>
+        <h3 class="cert-title">SQL for Data<br/>Analytics</h3>
+        <div class="cert-issuer">— HackerRank —</div>
+        <div class="cert-ribbon"><a href="sql_basic certificate.pdf">CERTIFIED</a></div>
+      </div>
+      <div class="cert-card manga-panel reveal-panel">
+        <div class="cert-badge">🥇</div>
+        <div class="cert-star-burst"></div>
+        <h3 class="cert-title">Excel for Data<br/>Analysis</h3>
+        <div class="cert-issuer">— Goskills —</div>
+        <div class="cert-ribbon"><a href="Certificate of Completion - Lalith Srinivas Pattem - Excel in an Hour.pdf">CERTIFIED</a></div>
+      </div>
+
+      <div class="cert-card manga-panel reveal-panel">
+        <div class="cert-badge">🥇</div>
+        <div class="cert-star-burst"></div>
+        <h3 class="cert-title">Python</h3>
+        <div class="cert-issuer">— HackerRank —</div>
+        <div class="cert-ribbon"><a href="python_basic certificate.pdf">CERTIFIED</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHAPTER 6: RESUME PANEL ===== -->
+  <section class="manga-chapter resume-section" id="resume">
+    <div class="chapter-header reveal-panel">
+      <div class="chapter-number">CHAPTER 6</div>
+      <div class="chapter-title">THE POWER SCROLL</div>
+    </div>
+
+    <div class="resume-panel manga-panel reveal-panel">
+      <div class="halftone-bg"></div>
+      <div class="sfx sfx-levelup">LEVEL UP!</div>
+
+      <div class="resume-content">
+        <div class="resume-avatar">
+          <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+            <!-- Power pose character -->
+            <ellipse cx="60" cy="45" rx="30" ry="34" fill="white" stroke="black" stroke-width="3"/>
+            <path d="M32,32 Q35,12 60,10 Q85,12 88,32" fill="black" stroke="black" stroke-width="2"/>
+            <ellipse cx="50" cy="48" rx="7" ry="8" fill="white" stroke="black" stroke-width="2"/>
+            <ellipse cx="70" cy="48" rx="7" ry="8" fill="white" stroke="black" stroke-width="2"/>
+            <circle cx="51" cy="49" r="4" fill="black"/>
+            <circle cx="71" cy="49" r="4" fill="black"/>
+            <circle cx="52" cy="48" r="1.5" fill="white"/>
+            <circle cx="72" cy="48" r="1.5" fill="white"/>
+            <path d="M53,63 Q60,68 67,63" fill="none" stroke="black" stroke-width="2"/>
+            <!-- Power fist up -->
+            <rect x="22" y="78" width="30" height="14" rx="7" fill="white" stroke="black" stroke-width="2.5" transform="rotate(-60,37,85)"/>
+            <rect x="8" y="55" width="18" height="20" rx="5" fill="white" stroke="black" stroke-width="2.5"/>
+            <!-- Energy from fist -->
+            <path d="M10,50 L5,40 M15,48 L8,38 M20,46 L16,36" stroke="black" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- Body -->
+            <rect x="35" y="78" width="50" height="55" rx="4" fill="white" stroke="black" stroke-width="2.5"/>
+            <line x1="60" y1="82" x2="60" y2="128" stroke="black" stroke-width="1.5"/>
+            <!-- Right arm normal -->
+            <rect x="85" y="80" width="28" height="14" rx="7" fill="white" stroke="black" stroke-width="2.5"/>
+            <circle cx="116" cy="87" r="8" fill="white" stroke="black" stroke-width="2.5"/>
+            <!-- Stars effect -->
+            <text x="90" y="40" font-size="12" fill="black">★</text>
+            <text x="15" y="30" font-size="10" fill="black">✦</text>
+            <text x="100" y="55" font-size="8" fill="black">✦</text>
+            <!-- Legs -->
+            <rect x="42" y="131" width="18" height="25" rx="3" fill="white" stroke="black" stroke-width="2"/>
+            <rect x="64" y="131" width="18" height="25" rx="3" fill="white" stroke="black" stroke-width="2"/>
+            <ellipse cx="51" cy="157" rx="11" ry="5" fill="black"/>
+            <ellipse cx="73" cy="157" rx="11" ry="5" fill="black"/>
+          </svg>
+        </div>
+
+        <div class="resume-text">
+          <div class="speech-bubble resume-bubble pop-in">
+            "My resume contains my complete power stats & AI mission journey. Are you ready to see what I can build?!"
+          </div>
+          <div class="resume-details">
+            <div class="resume-line">📍 Location: India</div>
+            <div class="resume-line">💼 Status: Open to Opportunities</div>
+          </div>
+          <a href="Lalith_Srinivas_Data_Analysis.pdf" class="download-btn" download>
+            <span class="btn-sfx">DOWNLOAD!</span>
+            <span>📄 Download Resume</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHAPTER 7: CONTACT PANEL ===== -->
+  <section class="manga-chapter contact-section" id="contact">
+    <div class="chapter-header reveal-panel">
+      <div class="chapter-number">FINAL CHAPTER</div>
+      <div class="chapter-title">LET'S CONNECT!</div>
+    </div>
+    <div class="sfx sfx-contact">TEAM UP!</div>
+
+    <div class="contact-panel manga-panel reveal-panel">
+      <div class="contact-character">
+        <svg viewBox="0 0 140 180" xmlns="http://www.w3.org/2000/svg">
+          <!-- Wave pose -->
+          <ellipse cx="70" cy="48" rx="34" ry="38" fill="white" stroke="black" stroke-width="3"/>
+          <path d="M38,35 Q42,10 70,8 Q98,10 102,35" fill="black" stroke="black" stroke-width="2"/>
+          <ellipse cx="59" cy="50" rx="8" ry="10" fill="white" stroke="black" stroke-width="2.5"/>
+          <ellipse cx="81" cy="50" rx="8" ry="10" fill="white" stroke="black" stroke-width="2.5"/>
+          <circle cx="61" cy="52" r="5" fill="black"/>
+          <circle cx="83" cy="52" r="5" fill="black"/>
+          <circle cx="62" cy="50" r="2" fill="white"/>
+          <circle cx="84" cy="50" r="2" fill="white"/>
+          <!-- Happy smile -->
+          <path d="M60,68 Q70,76 80,68" fill="black"/>
+          <rect x="50" y="44" width="18" height="14" rx="3" fill="none" stroke="black" stroke-width="2"/>
+          <rect x="72" y="44" width="18" height="14" rx="3" fill="none" stroke="black" stroke-width="2"/>
+          <line x1="68" y1="51" x2="72" y2="51" stroke="black" stroke-width="2"/>
+          <!-- Waving arm -->
+          <rect x="100" y="86" width="35" height="16" rx="8" fill="white" stroke="black" stroke-width="2.5" transform="rotate(-45,117,94)"/>
+          <circle cx="128" cy="70" r="11" fill="white" stroke="black" stroke-width="2.5"/>
+          <!-- Wave lines -->
+          <path d="M132,60 Q138,55 134,50 Q130,45 136,40" fill="none" stroke="black" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M138,62 Q144,57 140,52 Q136,47 142,42" fill="none" stroke="black" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Body -->
+          <rect x="40" y="86" width="60" height="65" rx="4" fill="white" stroke="black" stroke-width="2.5"/>
+          <line x1="70" y1="90" x2="70" y2="146" stroke="black" stroke-width="1.5"/>
+          <!-- Other arm -->
+          <rect x="10" y="90" width="28" height="14" rx="7" fill="white" stroke="black" stroke-width="2.5"/>
+          <!-- Legs -->
+          <rect x="48" y="149" width="18" height="28" rx="3" fill="white" stroke="black" stroke-width="2"/>
+          <rect x="74" y="149" width="18" height="28" rx="3" fill="white" stroke="black" stroke-width="2"/>
+          <ellipse cx="57" cy="178" rx="12" ry="6" fill="black"/>
+          <ellipse cx="83" cy="178" rx="12" ry="6" fill="black"/>
+        </svg>
+      </div>
+
+      <div class="contact-content">
+        <div class="speech-bubble contact-bubble pop-in">
+          "Let's collaborate and engineer<br/><strong>groundbreaking Gen AI systems together!</strong><br/>I'm just one message away! 🚀"
+        </div>
+
+        <div class="contact-links">
+          <a href="https://github.com/Lalith-srinivas" target="_blank" class="contact-link github-link manga-panel">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+            </div>
+            <span>GitHub</span>
+          </a>
+          <a href="https://linkedin.com/in/lalith-pattem" target="_blank" class="contact-link linkedin-link manga-panel">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+            </div>
+            <span>LinkedIn</span>
+          </a>
+          <a href="mailto:pattemlalith1267@gmail.com" class="contact-link email-link manga-panel">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <span>Email</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- THE END -->
+    <div class="the-end manga-panel reveal-panel">
+      <div class="sfx-large">THE END</div>
+      <div class="end-subtitle">...but the story continues! 📖</div>
+      <div class="made-with">Made with ❤️, AI & Code by P. Lalith Srinivas</div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

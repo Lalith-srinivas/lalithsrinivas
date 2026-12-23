@@ -1,0 +1,413 @@
+.projects-page {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  background-color: #f2f0ea;
+  color: #161616;
+  border-top: 2px solid #161616;
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+  overflow: hidden;
+}
+
+.projects-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.28;
+  background-image: radial-gradient(rgba(20, 20, 20, 0.08) 0.7px, transparent 0.7px);
+  background-size: 4px 4px;
+  z-index: 0;
+}
+
+/* Header */
+.projects-header {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.projects-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.85rem, 4vw, 3rem);
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  margin-top: 0.25rem;
+  color: #141414;
+}
+
+.projects-quote {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.45vw, 1.12rem);
+  color: #242424;
+  margin-top: 0.45rem;
+}
+
+.projects-divider {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.projects-divider span {
+  flex: 1;
+  height: 1px;
+  background-color: rgba(22, 22, 22, 0.45);
+}
+
+/* Split Layout: Left Projects Grid + Right Manga Character */
+.projects-split {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.85fr);
+  align-items: stretch;
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+/* 3-Row Manga Page Grid matching reference: Full -> 2-Col -> Full */
+.manga-page-grid {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  background-color: #ffffff;
+  padding: clamp(0.75rem, 1.8vw, 1.15rem);
+  border: 2px solid #161616;
+  box-shadow: 8px 8px 0 #161616;
+}
+
+.projects-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 1.5rem;
+  height: 100%;
+}
+
+.visual-card {
+  position: relative;
+  width: 100%;
+  max-width: 310px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Manga Cloud Thought Bubble */
+.thought-cloud {
+  position: relative;
+  align-self: flex-start;
+  max-width: 230px;
+  background-color: #ffffff;
+  border: 2px solid #141414;
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  margin-bottom: -0.6rem;
+  z-index: 2;
+  box-shadow: 3px 3px 0 #141414;
+}
+
+.thought-text {
+  display: block;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(0.82rem, 1.15vw, 0.96rem);
+  line-height: 1.25;
+  text-align: center;
+  color: #141414;
+}
+
+.thought-dot {
+  position: absolute;
+  background-color: #ffffff;
+  border: 2px solid #141414;
+  border-radius: 50%;
+}
+
+.thought-dot-1 {
+  width: 11px;
+  height: 11px;
+  bottom: -14px;
+  right: 26px;
+}
+
+.thought-dot-2 {
+  width: 7px;
+  height: 7px;
+  bottom: -23px;
+  right: 18px;
+}
+
+/* Manga Speech Bubble for Building Pose */
+.speech-bubble {
+  position: relative;
+  align-self: flex-end;
+  max-width: 240px;
+  background-color: #ffffff;
+  border: 2px solid #141414;
+  border-radius: 14px;
+  padding: 0.65rem 1rem;
+  margin-bottom: 0.35rem;
+  z-index: 2;
+  box-shadow: 3px 3px 0 #141414;
+}
+
+.speech-tail {
+  position: absolute;
+  bottom: -12px;
+  left: 34px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 12px solid #141414;
+}
+
+.speech-tail::after {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: -6px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 10px solid #ffffff;
+}
+
+.projects-builder-img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  filter: contrast(1.06);
+}
+
+.manga-panel-card {
+  background-color: #f2f0ea;
+  border: 2.5px solid #141414;
+  padding: clamp(1.15rem, 2.5vw, 1.65rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.manga-panel-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 #141414;
+}
+
+.panel-wide {
+  grid-column: 1 / -1;
+}
+
+.panel-half {
+  grid-column: span 1;
+}
+
+/* Panel Content */
+.panel-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-bottom: 1.5px solid #161616;
+  padding-bottom: 0.45rem;
+}
+
+.panel-number {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  background-color: #141414;
+  color: #f2f0ea;
+  padding: 0.16rem 0.5rem;
+}
+
+.panel-subtitle {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: #2b2b2b;
+}
+
+.panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex: 1;
+}
+
+.panel-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+  line-height: 1.1;
+  color: #141414;
+}
+
+.panel-desc {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: 1.04rem;
+  line-height: 1.48;
+  color: #222222;
+  max-width: 72ch;
+}
+
+.panel-features {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.3rem 1.25rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  color: #1f1f1f;
+  margin-top: 0.15rem;
+}
+
+.panel-wide .panel-features {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.panel-features li::before {
+  content: '▸ ';
+  font-weight: 700;
+}
+
+.panel-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px dashed rgba(22, 22, 22, 0.3);
+}
+
+.panel-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.tech-chip {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  border: 1px solid #161616;
+  padding: 0.16rem 0.48rem;
+  background-color: #ffffff;
+  color: #141414;
+}
+
+.panel-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.panel-btn {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  background-color: #141414;
+  color: #f2f0ea;
+  border: 1.5px solid #141414;
+  padding: 0.44rem 0.85rem;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.panel-btn:hover {
+  background-color: #f2f0ea;
+  color: #141414;
+}
+
+.panel-btn-outline {
+  background-color: transparent;
+  color: #141414;
+}
+
+.panel-demo-note {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: #4a4a4a;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .projects-split {
+    grid-template-columns: 1fr;
+  }
+
+  .projects-visual {
+    order: -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 0.85rem;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    height: auto;
+  }
+
+  .visual-card {
+    max-width: 100%;
+  }
+
+  .visual-builder {
+    margin-top: clamp(2.25rem, 8vw, 3.5rem);
+  }
+
+  .thought-cloud,
+  .speech-bubble {
+    max-width: 185px;
+    padding: 0.45rem 0.7rem;
+    margin-bottom: 0.35rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .manga-page-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-wide,
+  .panel-half {
+    grid-column: 1 / -1;
+  }
+
+  .panel-features,
+  .panel-wide .panel-features {
+    grid-template-columns: 1fr;
+  }
+}
