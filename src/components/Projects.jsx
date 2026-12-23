@@ -17,7 +17,7 @@ const PROJECTS = [
       'Pagination support',
       'API validation & error handling',
     ],
-    github: 'https://github.com/Lalith-srinivas',
+    github: 'https://github.com/Lalith-srinivas/Student-Management-System.git',
     demo: null,
   },
   {
@@ -33,8 +33,8 @@ const PROJECTS = [
       'Low-latency gesture recognition',
       'Touchless game control',
     ],
-    github: 'https://github.com/Lalith-srinivas',
-    demo: null,
+    github: 'https://github.com/Lalith-srinivas/Gesture-Studio.git',
+    demo: 'https://www.gesturestudio.in',
   },
   {
     id: '03',
@@ -49,8 +49,8 @@ const PROJECTS = [
       'Clean editorial & brand layouts',
       'Mobile-first performance',
     ],
-    github: 'https://github.com/Lalith-srinivas',
-    demo: null,
+    github: 'https://github.com/Lalith-srinivas/WebRyza.git',
+    demo: 'https://www.webryza.in',
   },
   {
     id: '04',
@@ -65,8 +65,8 @@ const PROJECTS = [
       'Interactive invite previews',
       'Shareable event details',
     ],
-    github: 'https://github.com/Lalith-srinivas',
-    demo: null,
+    github: 'https://github.com/Lalith-srinivas/webryza-cards-form.git',
+    demo: 'https://cards.webryza.in/',
   },
 ]
 

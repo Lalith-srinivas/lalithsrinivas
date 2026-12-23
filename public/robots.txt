@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lalith-srinivas.vercel.app/sitemap.xml
