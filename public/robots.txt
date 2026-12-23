@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lalith-srinivas.vercel.app/sitemap.xml
+Sitemap: https://lalithsrinivas.vercel.app/sitemap.xml
