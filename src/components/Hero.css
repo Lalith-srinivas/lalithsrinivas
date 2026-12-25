@@ -7,9 +7,6 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 4vw, 3.5rem) 0;
 }
 
 /* Subtle printed manga paper texture */
@@ -23,7 +20,18 @@
   z-index: 0;
 }
 
-/* Top Header */
+/* ===== DESKTOP POSTER ===== */
+.hero-desktop {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 4vw, 3.5rem) 0;
+}
+
 .hero-header {
   position: relative;
   z-index: 3;
@@ -79,7 +87,6 @@
   margin-bottom: 0.5rem;
 }
 
-/* Center Stage: Giant Name Behind + Portrait in Front */
 .hero-stage {
   position: relative;
   z-index: 2;
@@ -144,7 +151,6 @@
   filter: contrast(1.06);
 }
 
-/* Vertical Side Margin Labels */
 .hero-side {
   position: absolute;
   top: 54%;
@@ -176,7 +182,6 @@
   background-color: rgba(22, 22, 22, 0.55);
 }
 
-/* Bottom Corner Stamps */
 .hero-stamp-left {
   position: absolute;
   left: clamp(1rem, 3vw, 2.5rem);
@@ -227,33 +232,232 @@
   display: inline-block;
 }
 
-/* Responsive adjustments */
+/* ===== MOBILE MANGA CHARACTER SHEET (<= 768px) ===== */
+.hero-mobile-sheet {
+  display: none;
+}
+
 @media (max-width: 768px) {
-  .hero-side {
+  .hero-desktop {
     display: none;
   }
 
-  .hero-name-wrap {
-    margin-bottom: -1.15rem;
-  }
-
-  .hero-name-main {
-    font-size: clamp(4.8rem, 20vw, 7rem);
-  }
-
-  .hero-name-sub {
+  .hero-mobile-sheet {
     position: relative;
-    z-index: 3;
-    margin-top: 0.25rem;
+    z-index: 1;
+    width: 100%;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding: 1rem 0.9rem 1.1rem;
   }
 
-  .hero-portrait-wrap {
-    width: min(56vw, 220px);
+  .m-sheet-header {
+    border-bottom: 2px solid #141414;
+    padding-bottom: 0.55rem;
   }
 
-  .hero-stamp-left,
-  .hero-stamp-right {
-    transform: scale(0.84);
-    transform-origin: bottom;
+  .m-sheet-title {
+    font-family: 'Anton', Impact, sans-serif;
+    font-weight: 400;
+    font-size: clamp(2.4rem, 11.5vw, 3.6rem);
+    line-height: 0.92;
+    letter-spacing: 0.03em;
+    color: #141414;
+  }
+
+  .m-sheet-subrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.35rem;
+  }
+
+  .m-sheet-role {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    color: #1c1c1c;
+  }
+
+  .m-sheet-jp {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    color: #2b2b2b;
+  }
+
+  /* 2-Column Dossier Grid */
+  .m-sheet-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 0.75rem;
+    align-items: stretch;
+  }
+
+  .m-sheet-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  /* Dark Dossier Box (Yuta style) */
+  .m-dossier-card {
+    background-color: #1c1c1c;
+    color: #f2f0ea;
+    border-radius: 10px;
+    padding: 0.75rem;
+    box-shadow: 3px 3px 0 rgba(20, 20, 20, 0.25);
+  }
+
+  .m-dossier-heading {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Anton', Impact, sans-serif;
+    font-size: 1.15rem;
+    line-height: 0.95;
+    letter-spacing: 0.05em;
+    padding-bottom: 0.35rem;
+    border-bottom: 1.5px solid rgba(242, 240, 234, 0.55);
+    margin-bottom: 0.45rem;
+  }
+
+  .m-dossier-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    line-height: 1.45;
+    color: #e6e3dc;
+  }
+
+  /* Close-up Manga Panel */
+  .m-panel-box {
+    border: 2px solid #141414;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #ffffff;
+    aspect-ratio: 4 / 3;
+  }
+
+  .m-panel-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%) contrast(1.22);
+  }
+
+  .m-quote-box {
+    margin-top: auto;
+    border-left: 2.5px solid #141414;
+    padding-left: 0.55rem;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 0.85rem;
+    line-height: 1.3;
+    color: #161616;
+  }
+
+  /* Right Column */
+  .m-sheet-right {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 2px solid #141414;
+    background-color: #ffffff;
+    padding: 0.5rem 0.4rem 0;
+    overflow: hidden;
+  }
+
+  .m-right-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 0.25rem;
+  }
+
+  .m-star {
+    width: 24px;
+    height: 24px;
+    color: #1c1c1c;
+  }
+
+  .m-star-sm {
+    width: 16px;
+    height: 16px;
+  }
+
+  .m-jp-box {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    border: 1.5px solid #141414;
+    padding: 0.35rem 0.2rem;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.16em;
+    background-color: #f2f0ea;
+  }
+
+  .m-main-figure {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin-top: -0.5rem;
+  }
+
+  .m-main-figure img {
+    width: 100%;
+    max-height: 46svh;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: multiply;
+    filter: contrast(1.08);
+  }
+
+  .m-right-bottom {
+    position: absolute;
+    left: 0.45rem;
+    bottom: 0.45rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .m-est-badge {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    background-color: #141414;
+    color: #f2f0ea;
+    padding: 0.18rem 0.4rem;
+  }
+
+  .m-sheet-footer {
+    display: flex;
+    justify-content: center;
+    padding-top: 0.25rem;
+  }
+
+  .m-sheet-cta {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-decoration: none;
+    color: #141414;
+    border: 1.5px solid #141414;
+    padding: 0.45rem 1.1rem;
+    background-color: #ffffff;
+    box-shadow: 3px 3px 0 #141414;
   }
 }
