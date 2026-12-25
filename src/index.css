@@ -31,6 +31,70 @@ body,
   transform: translateY(0);
 }
 
+/* Word-by-word Red Narration Highlight */
+.spoken-word {
+  transition: color 0.08s linear;
+}
+
+.spoken-word.is-spoken-active {
+  color: #d61f1f;
+}
+
+/* Floating Manga Voice Control Pill */
+.voice-toggle {
+  position: fixed;
+  right: clamp(0.85rem, 2.5vw, 1.5rem);
+  bottom: clamp(0.85rem, 2.5vw, 1.5rem);
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  background-color: #141414;
+  color: #f2f0ea;
+  border: 1.5px solid #f2f0ea;
+  padding: 0.5rem 0.85rem;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 rgba(20, 20, 20, 0.35);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.voice-toggle:hover {
+  transform: translate(-1px, -1px);
+}
+
+.voice-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #888888;
+}
+
+.voice-toggle.is-speaking .voice-dot {
+  background-color: #d61f1f;
+  animation: voicePulse 1s infinite ease-in-out;
+}
+
+.voice-toggle.needs-unlock .voice-dot {
+  background-color: #f2f0ea;
+  animation: voicePulse 1.2s infinite ease-in-out;
+}
+
+@keyframes voicePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.6;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] {
     opacity: 1;

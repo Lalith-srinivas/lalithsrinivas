@@ -1,3 +1,4 @@
+import SpokenText from './SpokenText'
 import './Projects.css'
 
 const PROJECTS = [
@@ -78,7 +79,7 @@ export default function Projects() {
       <header className="projects-header" data-reveal="">
         <h2 className="projects-title">BATTLE RECORDS</h2>
         <blockquote className="projects-quote">
-          “Ideas are nothing without execution.”
+          <SpokenText sectionId="projects" clipIndex={0} text="“Ideas are nothing without execution.”" />
         </blockquote>
         <div className="projects-divider" aria-hidden="true">
           <span />
@@ -155,7 +156,11 @@ export default function Projects() {
           <figure className="visual-card visual-thinker" data-reveal="">
             <div className="thought-cloud" aria-label="Manga thought dialogue">
               <span className="thought-text">
-                “What if I build a system that actually thinks?!”
+                <SpokenText
+                  sectionId="projects"
+                  clipIndex={1}
+                  text="“What if I build a system that actually thinks?!”"
+                />
               </span>
               <span className="thought-dot thought-dot-1" aria-hidden="true" />
               <span className="thought-dot thought-dot-2" aria-hidden="true" />
@@ -170,7 +175,11 @@ export default function Projects() {
           <figure className="visual-card visual-builder" data-reveal="" style={{ '--reveal-delay': '120ms' }}>
             <div className="speech-bubble" aria-label="Manga action dialogue">
               <span className="thought-text">
-                “Idea locked in. Now we build—line by line!”
+                <SpokenText
+                  sectionId="projects"
+                  clipIndex={2}
+                  text="“Idea locked in. Now we build—line by line!”"
+                />
               </span>
               <span className="speech-tail" aria-hidden="true" />
             </div>

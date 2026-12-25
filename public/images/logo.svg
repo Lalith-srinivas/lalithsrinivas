@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="22" fill="#141414" />
+  <rect x="8" y="8" width="112" height="112" rx="16" fill="none" stroke="#F2F0EA" stroke-width="3" />
+  <!-- Bold Geometric L -->
+  <path d="M28 32h14v50h26v14H28V32Z" fill="#F2F0EA" />
+  <!-- Bold Geometric S -->
+  <path d="M70 46c0-8 6-14 16-14h16v12H86c-3 0-4 1.5-4 3.5s1 3.5 4 3.5h8c9 0 14 5 14 14v3c0 9-6 14-16 14H72V70h16c3 0 4-1.5 4-4v-1c0-2.5-1-4-4-4h-8c-6 0-10-4-10-11v-4Z" fill="#F2F0EA" />
+  <!-- 4-Point Manga Sparkle Star -->
+  <path d="M101 20l2.8 7.2L111 30l-7.2 2.8L101 40l-2.8-7.2L91 30l7.2-2.8L101 20Z" fill="#F2F0EA" />
+</svg>

@@ -1,3 +1,4 @@
+import SpokenText from './SpokenText'
 import './Skills.css'
 
 const SKILLS = [
@@ -179,7 +180,10 @@ export default function Skills() {
         </p>
 
         <blockquote className="skills-quote">
-          “Every skill is a weapon. Every project is a battlefield.”
+          <SpokenText
+            sectionId="skills"
+            text="“Every skill is a weapon. Every project is a battlefield.”"
+          />
         </blockquote>
 
         <div className="skills-divider-top" aria-hidden="true">

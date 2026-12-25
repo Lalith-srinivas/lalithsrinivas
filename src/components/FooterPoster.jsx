@@ -1,8 +1,9 @@
+import SpokenText from './SpokenText'
 import './FooterPoster.css'
 
 export default function FooterPoster() {
   return (
-    <footer className="end-footer" aria-label="The End Footer">
+    <footer className="end-footer" id="footer" aria-label="The End Footer">
       <div className="end-grain" aria-hidden="true" />
 
       {/* Soaring Manga Bird Accent */}
@@ -31,7 +32,7 @@ export default function FooterPoster() {
         <div className="end-quote-wrap" data-reveal="" style={{ '--reveal-delay': '220ms' }}>
           <span className="end-quote-rule" aria-hidden="true" />
           <blockquote className="end-quote">
-            “The journey is unfinished.”
+            <SpokenText sectionId="footer" text="“The journey is unfinished.”" />
           </blockquote>
           <span className="end-caption">LALITH SRINIVAS // VOL. 01</span>
         </div>

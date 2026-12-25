@@ -1,3 +1,4 @@
+import SpokenText from './SpokenText'
 import './Contact.css'
 
 const CONTACT_LINKS = [
@@ -59,7 +60,10 @@ export default function Contact() {
       <header className="contact-header" data-reveal="">
         <h2 className="contact-title">NEXT CHAPTER</h2>
         <blockquote className="contact-quote">
-          “Every great story begins with a connection.”
+          <SpokenText
+            sectionId="contact"
+            text="“Every great story begins with a connection.”"
+          />
         </blockquote>
         <div className="contact-divider" aria-hidden="true">
           <span />

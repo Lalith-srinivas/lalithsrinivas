@@ -1,4 +1,8 @@
+import SpokenText from './SpokenText'
 import './Hero.css'
+
+const HERO_QUOTE =
+  '“Every line of code is another step towards the person I want to become.”'
 
 export default function Hero() {
   return (
@@ -28,7 +32,7 @@ export default function Hero() {
           </div>
 
           <blockquote className="hero-quote">
-            “Every line of code is another step towards the person I want to become.”
+            <SpokenText sectionId="hero" text={HERO_QUOTE} />
           </blockquote>
         </header>
 
@@ -105,13 +109,15 @@ export default function Hero() {
 
             <div className="m-panel-box">
               <img
-                src="/images/about-panel-eyes.png"
-                alt="Lalith Srinivas focused eyes manga panel"
+                src="/images/portrait-scarf.jpg"
+                alt="Lalith Srinivas scarf manga panel"
               />
             </div>
 
             <div className="m-quote-box">
-              <p>“Every line of code is another step towards the person I want to become.”</p>
+              <p>
+                <SpokenText sectionId="hero" text={HERO_QUOTE} />
+              </p>
             </div>
           </div>
 
