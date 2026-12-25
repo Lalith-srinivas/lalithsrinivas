@@ -129,13 +129,6 @@ export default function Hero() {
                 alt="Lalith Srinivas manga portrait"
               />
             </div>
-
-            <div className="m-right-bottom">
-              <svg className="m-star m-star-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4L12 1Z" />
-              </svg>
-              <span className="m-est-badge">EST. 2026</span>
-            </div>
           </div>
         </div>
       </div>
