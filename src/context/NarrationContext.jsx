@@ -1,5 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 
+const SECTION_ORDER = ['hero', 'about', 'skills', 'projects', 'contact', 'footer']
+
 const SECTION_AUDIO = {
   hero: ['/audio/hero.mp3'],
   about: ['/audio/about_voice.mp3'],
@@ -18,9 +20,10 @@ const NarrationContext = createContext({
   needsUnlock: false,
   setActiveSection: () => {},
   toggleVoice: () => {},
+  startAfterPreloader: () => {},
 })
 
-export function NarrationProvider({ children }) {
+export function NarrationProvider({ children, ready = true }) {
   const [activeSection, setActiveSectionState] = useState('hero')
   const [activeClip, setActiveClip] = useState(0)
   const [progress, setProgress] = useState(0)
@@ -34,6 +37,7 @@ export function NarrationProvider({ children }) {
   const clipRef = useRef(0)
   const enabledRef = useRef(true)
   const directionRef = useRef('down')
+  const unlockedRef = useRef(false)
 
   const stopAudio = useCallback(() => {
     cancelAnimationFrame(rafRef.current)
@@ -98,6 +102,7 @@ export function NarrationProvider({ children }) {
       audio
         .play()
         .then(() => {
+          unlockedRef.current = true
           setNeedsUnlock(false)
           setIsPlaying(true)
           startLoop()
@@ -112,25 +117,20 @@ export function NarrationProvider({ children }) {
   )
 
   const setActiveSection = useCallback(
-    (nextSection, direction = 'down') => {
-      directionRef.current = direction
-
-      if (direction === 'up') {
-        stopAudio()
-        if (nextSection && nextSection !== sectionRef.current) {
-          sectionRef.current = nextSection
-          setActiveSectionState(nextSection)
-          setActiveClip(0)
-        }
-        return
-      }
-
+    (nextSection) => {
       if (!nextSection || nextSection === sectionRef.current) return
+
+      const prevIdx = SECTION_ORDER.indexOf(sectionRef.current)
+      const nextIdx = SECTION_ORDER.indexOf(nextSection)
+      const movingDown = nextIdx > prevIdx
+
+      directionRef.current = movingDown ? 'down' : 'up'
       sectionRef.current = nextSection
       setActiveSectionState(nextSection)
       setActiveClip(0)
       setProgress(0)
-      if (enabledRef.current) {
+
+      if (movingDown && enabledRef.current) {
         playClip(nextSection, 0)
       } else {
         stopAudio()
@@ -153,24 +153,36 @@ export function NarrationProvider({ children }) {
     })
   }, [playClip, stopAudio])
 
-  // Initial play attempt + unlock on first user interaction if blocked
+  // Initial play attempt when ready + one-time unlock on first user interaction if blocked
   useEffect(() => {
-    playClip('hero', 0)
-
-    const unlock = () => {
-      if (!enabledRef.current || directionRef.current === 'up') return
-      const audio = audioRef.current
-      if (audio && audio.paused) {
-        playClip(sectionRef.current, clipRef.current)
-      }
-    }
+    if (!ready) return undefined
+    playClip(sectionRef.current, 0)
 
     const events = ['scroll', 'wheel', 'pointerdown', 'touchstart', 'touchend', 'click', 'keydown']
+    const cleanupListeners = () => {
+      events.forEach((evt) => window.removeEventListener(evt, unlock, { capture: true }))
+    }
+
+    const unlock = () => {
+      if (unlockedRef.current) {
+        cleanupListeners()
+        return
+      }
+      if (!enabledRef.current || directionRef.current === 'up') return
+      playClip(sectionRef.current, clipRef.current)
+    }
+
     events.forEach((evt) => window.addEventListener(evt, unlock, { passive: true, capture: true }))
     return () => {
-      events.forEach((evt) => window.removeEventListener(evt, unlock, { capture: true }))
+      cleanupListeners()
       cancelAnimationFrame(rafRef.current)
       audioRef.current?.pause()
+    }
+  }, [playClip, ready])
+
+  const startAfterPreloader = useCallback(() => {
+    if (enabledRef.current) {
+      playClip(sectionRef.current, 0)
     }
   }, [playClip])
 
@@ -185,6 +197,7 @@ export function NarrationProvider({ children }) {
         needsUnlock,
         setActiveSection,
         toggleVoice,
+        startAfterPreloader,
       }}
     >
       {children}

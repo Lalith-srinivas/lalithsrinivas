@@ -1,0 +1,259 @@
+.preloader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Top & Bottom Ink Shutters */
+.preloader-shutter {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50.5%;
+  background-color: #0b0b0b;
+  z-index: 1;
+  transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.shutter-top {
+  top: 0;
+}
+
+.shutter-bottom {
+  bottom: 0;
+}
+
+.preloader-overlay.phase-exit {
+  pointer-events: none;
+}
+
+.preloader-overlay.phase-exit .shutter-top {
+  transform: translateY(-102%);
+}
+
+.preloader-overlay.phase-exit .shutter-bottom {
+  transform: translateY(102%);
+}
+
+/* Radial Manga Speedlines */
+.preloader-speedlines {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.14;
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    #f2f0ea 0deg 0.6deg,
+    transparent 0.6deg 5.5deg
+  );
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 18%, #000 72%);
+  mask-image: radial-gradient(circle at 50% 50%, transparent 18%, #000 72%);
+  animation: preloaderSpin 18s linear infinite;
+}
+
+.preloader-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.2;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 0.6px, transparent 0.6px);
+  background-size: 4px 4px;
+}
+
+.preloader-overlay.phase-exit .preloader-speedlines,
+.preloader-overlay.phase-exit .preloader-grain,
+.preloader-overlay.phase-exit .preloader-stage {
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+/* Stage */
+.preloader-stage {
+  position: relative;
+  z-index: 3;
+  width: min(90vw, 440px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* Phase 1: Marvel-Style Manga Flipbook */
+.flip-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  perspective: 1100px;
+}
+
+.flip-meta-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: #e6e3dc;
+}
+
+.flip-card {
+  position: relative;
+  width: min(74vw, 300px);
+  aspect-ratio: 3 / 4;
+  border: 3px solid #f2f0ea;
+  background-color: #f2f0ea;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+  animation: mangaFlip 0.21s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: grayscale(100%) contrast(1.22);
+  display: block;
+}
+
+.flip-halftone {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(11, 11, 11, 0.14) 0.8px, transparent 0.8px);
+  background-size: 4px 4px;
+  pointer-events: none;
+}
+
+.flip-progress-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.flip-progress-bar {
+  flex: 1;
+  height: 4px;
+  background-color: rgba(242, 240, 234, 0.2);
+  overflow: hidden;
+}
+
+.flip-progress-bar span {
+  display: block;
+  height: 100%;
+  background-color: #f2f0ea;
+  transition: width 0.1s linear;
+}
+
+.flip-progress-pct {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: #f2f0ea;
+  min-width: 38px;
+  text-align: right;
+}
+
+/* Phase 2: Marvel Ink Slam Title Card */
+.slam-title-card {
+  width: 100%;
+  background-color: #f2f0ea;
+  color: #141414;
+  border: 3px solid #f2f0ea;
+  outline: 2px solid #141414;
+  outline-offset: -8px;
+  padding: clamp(1.5rem, 4vw, 2.25rem) 1.25rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  animation: inkSlam 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slam-kicker {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  color: #2b2b2b;
+}
+
+.slam-name {
+  font-family: 'Anton', Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 9vw, 4.2rem);
+  line-height: 0.92;
+  letter-spacing: 0.03em;
+  color: #141414;
+}
+
+.slam-role {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: clamp(0.62rem, 1.5vw, 0.74rem);
+  letter-spacing: 0.16em;
+  color: #141414;
+  margin-top: 0.2rem;
+}
+
+/* Enter / Skip Button */
+.preloader-skip {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  background-color: transparent;
+  color: #f2f0ea;
+  border: 1.5px solid rgba(242, 240, 234, 0.65);
+  padding: 0.5rem 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.preloader-skip:hover {
+  background-color: #f2f0ea;
+  color: #0b0b0b;
+}
+
+@keyframes mangaFlip {
+  0% {
+    transform: rotateY(-18deg) rotateX(6deg) scale(0.94);
+    filter: brightness(1.4);
+  }
+  100% {
+    transform: rotateY(0deg) rotateX(0deg) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes inkSlam {
+  0% {
+    opacity: 0;
+    transform: scale(1.24);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes preloaderSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

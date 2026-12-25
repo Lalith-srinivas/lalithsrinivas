@@ -1,5 +1,6 @@
-import { useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { NarrationProvider, useNarration } from './context/NarrationContext'
+import Preloader from './components/Preloader'
 import Hero from './components/Hero'
 import About from './components/About'
 import Skills from './components/Skills'
@@ -45,13 +46,8 @@ function PortfolioContent() {
     if (!sections.length) return undefined
 
     let rafId = 0
-    let lastScrollY = window.scrollY
-    const detectActive = (isInitial = false) => {
+    const detectActive = () => {
       rafId = 0
-      const currentY = window.scrollY
-      const direction = isInitial || currentY >= lastScrollY ? 'down' : 'up'
-      lastScrollY = currentY
-
       const triggerY = window.innerHeight * 0.42
       let matched = sections[0].id
 
@@ -66,14 +62,14 @@ function PortfolioContent() {
         }
       }
 
-      setActiveSection(matched, direction)
+      setActiveSection(matched)
     }
 
     const onScroll = () => {
-      if (!rafId) rafId = requestAnimationFrame(() => detectActive(false))
+      if (!rafId) rafId = requestAnimationFrame(detectActive)
     }
 
-    detectActive(true)
+    detectActive()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll, { passive: true })
     return () => {
@@ -96,8 +92,15 @@ function PortfolioContent() {
 }
 
 export default function App() {
+  const [preloaderDone, setPreloaderDone] = useState(false)
+
+  const handlePreloaderFinish = useCallback(() => {
+    setPreloaderDone(true)
+  }, [])
+
   return (
-    <NarrationProvider>
+    <NarrationProvider ready={preloaderDone}>
+      {!preloaderDone && <Preloader onFinish={handlePreloaderFinish} />}
       <PortfolioContent />
     </NarrationProvider>
   )
