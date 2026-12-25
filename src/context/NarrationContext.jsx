@@ -152,7 +152,7 @@ export function NarrationProvider({ children }) {
       }
     }
 
-    const events = ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown']
+    const events = ['scroll', 'wheel', 'pointerdown', 'touchstart', 'touchend', 'click', 'keydown']
     events.forEach((evt) => window.addEventListener(evt, unlock, { passive: true, capture: true }))
     return () => {
       events.forEach((evt) => window.removeEventListener(evt, unlock, { capture: true }))
