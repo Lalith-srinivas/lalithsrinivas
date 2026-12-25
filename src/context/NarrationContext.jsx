@@ -33,6 +33,7 @@ export function NarrationProvider({ children }) {
   const sectionRef = useRef('hero')
   const clipRef = useRef(0)
   const enabledRef = useRef(true)
+  const directionRef = useRef('down')
 
   const stopAudio = useCallback(() => {
     cancelAnimationFrame(rafRef.current)
@@ -112,12 +113,24 @@ export function NarrationProvider({ children }) {
 
   const setActiveSection = useCallback(
     (nextSection, direction = 'down') => {
+      directionRef.current = direction
+
+      if (direction === 'up') {
+        stopAudio()
+        if (nextSection && nextSection !== sectionRef.current) {
+          sectionRef.current = nextSection
+          setActiveSectionState(nextSection)
+          setActiveClip(0)
+        }
+        return
+      }
+
       if (!nextSection || nextSection === sectionRef.current) return
       sectionRef.current = nextSection
       setActiveSectionState(nextSection)
       setActiveClip(0)
       setProgress(0)
-      if (enabledRef.current && direction === 'down') {
+      if (enabledRef.current) {
         playClip(nextSection, 0)
       } else {
         stopAudio()
@@ -145,7 +158,7 @@ export function NarrationProvider({ children }) {
     playClip('hero', 0)
 
     const unlock = () => {
-      if (!enabledRef.current) return
+      if (!enabledRef.current || directionRef.current === 'up') return
       const audio = audioRef.current
       if (audio && audio.paused) {
         playClip(sectionRef.current, clipRef.current)
