@@ -70,6 +70,7 @@ export function NarrationProvider({ children }) {
 
       if (!audioRef.current) {
         audioRef.current = new Audio()
+        audioRef.current.preload = 'auto'
       }
       const audio = audioRef.current
       const src = list[clipIdx]
@@ -151,11 +152,10 @@ export function NarrationProvider({ children }) {
       }
     }
 
-    window.addEventListener('pointerdown', unlock, { passive: true })
-    window.addEventListener('keydown', unlock, { passive: true })
+    const events = ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown']
+    events.forEach((evt) => window.addEventListener(evt, unlock, { passive: true, capture: true }))
     return () => {
-      window.removeEventListener('pointerdown', unlock)
-      window.removeEventListener('keydown', unlock)
+      events.forEach((evt) => window.removeEventListener(evt, unlock, { capture: true }))
       cancelAnimationFrame(rafRef.current)
       audioRef.current?.pause()
     }
