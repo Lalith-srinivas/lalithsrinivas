@@ -86,7 +86,6 @@ export default function Hero() {
           </div>
           <div className="m-sheet-subrow">
             <span className="m-sheet-role">AI ENGINEER // FOUNDER OF WEBRYZA</span>
-            <span className="m-sheet-jp" aria-hidden="true">ラリス・スリニバス</span>
           </div>
         </header>
 
@@ -116,21 +115,18 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Vertical Tag + Star Accents + Main Portrait */}
+          {/* Right Column: Star Accents + Main Portrait */}
           <div className="m-sheet-right">
             <div className="m-right-top">
               <svg className="m-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4L12 1Z" />
               </svg>
-              <div className="m-jp-box" aria-hidden="true">
-                AI開発者
-              </div>
             </div>
 
             <div className="m-main-figure">
               <img
-                src="/images/hero-protagonist.jpg"
-                alt="Lalith Srinivas manga protagonist"
+                src="/images/portrait-cutout.png"
+                alt="Lalith Srinivas manga portrait"
               />
             </div>
 
@@ -142,12 +138,6 @@ export default function Hero() {
             </div>
           </div>
         </div>
-
-        <footer className="m-sheet-footer">
-          <a href="#about" className="m-sheet-cta">
-            READ CHAPTER 01 ↓
-          </a>
-        </footer>
       </div>
     </section>
   )
